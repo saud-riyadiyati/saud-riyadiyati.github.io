@@ -480,9 +480,18 @@ function pageHome() {
     <li><a class="card" href="review.html"><b>${ar(2)}</b><span>🗂️ المراجعة</span><small>بطاقات سريعة</small></a></li>
     <li><a class="card" href="central.html"><b>${ar(3)}</b><span>📝 الاختبار المركزي</span><small>نماذج محاكية</small></a></li></ol></section>
 
-  <section class="wrap" id="chapters"><h2 class="sec">📚 الفصول</h2><div class="chs">${CHAPTERS.map(c => { const pr = chapterProgress(c.n); return `
-    <a class="ch card" href="chapter.html?c=${c.n}" style="--cc:${c.c}"><span class="chn">${ar(`الفصل ${c.n}`)}</span>${art(c.n, 'chart')}<b>${c.icon} ${c.t}</b>
-    <small>${ar(`أتقنت ${pr.done} من ${pr.total} دروس`)}</small><div class="meter"><i style="width:${Math.round(pr.done / pr.total * 100)}%"></i></div></a>`; }).join('')}</div></section>`;
+  <section class="wrap" id="chapters"><h2 class="sec">📚 الفصول</h2><div class="chs">${CHAPTERS.map(c => { const pr = chapterProgress(c.n), pct = Math.round(pr.done / pr.total * 100), ls = chapterLessons(c.n);
+    const here = started && firstUndone.ch === c.n, nextL = ls.find(x => isTeach(x.id) && (PROG.get(x.id) || 0) < 80) || ls[0];
+    const bests = [1, 2, 3, 4, 5].map(k => localStorage.getItem(`m5-cht-${c.n}-${k}`)).filter(v => v !== null).map(Number);
+    const begun = ls.some(x => PROG.get(x.id) !== undefined);
+    return `
+    <div class="ch card${here ? ' here' : ''}" style="--cc:${c.c}"><div class="chtop"><span class="chn">${ar(`الفصل ${c.n}`)}</span>${here ? '<span class="here-tag">📍 أنت هنا</span>' : ''}${pct === 100 ? '<span class="here-tag done">🏅 أتقنت الفصل</span>' : ''}</div>
+    <a class="chlink" href="chapter.html?c=${c.n}">${art(c.n, 'chart')}<b>${c.icon} ${c.t}</b></a>
+    <div class="chprog"><div class="meter"><i style="width:${pct}%"></i></div><span>${ar(pct + '%')}</span></div>
+    <small>${ar(`أتقنت ${pr.done} من ${pr.total} دروس`)}</small>
+    <ol class="chls" aria-label="دروس الفصل ${c.n}">${ls.map(x => { const p = PROG.get(x.id); return `<li><a href="lesson.html?id=${x.id}" class="${p >= 80 ? 'ok' : p !== undefined ? 'mid' : ''}">${p >= 80 ? '✔ ' : ''}${x.t}</a></li>`; }).join('')}</ol>
+    <div class="chact"><a class="btn primary sm" href="lesson.html?id=${nextL.id}">${pct === 100 ? 'راجع الفصل ←' : begun ? `أكمل: ${nextL.t} ←` : 'ابدأ الفصل ←'}</a>
+    ${c.n <= 3 ? `<a class="btn sm" href="chtest.html?c=${c.n}&m=1">📝 اختبار الفصل${bests.length ? ` · ${ar(`أفضل نتيجة ${Math.max(...bests)}/20`)}` : ''}</a>` : ''}</div></div>`; }).join('')}</div></section>`;
 }
 function pageChapter() {
   layout('lessons');

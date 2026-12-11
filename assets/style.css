@@ -334,3 +334,18 @@ label.opt input{accent-color:var(--pri)}
 .cttests{margin:18px 0}
 @media(max-width:600px){.ctopts{grid-template-columns:1fr}}
 .qtimer{font-weight:700;font-variant-numeric:tabular-nums;padding:2px 10px;border-radius:999px;background:#eef3ff;color:#2c4fa3}.qtimer.low,.timer.low{background:#fde8e8;color:#b42318;animation:tpulse 1s infinite}@keyframes tpulse{50%{opacity:.6}}.tout{color:#b42318;font-weight:700}@media (prefers-reduced-motion:reduce){.qtimer.low,.timer.low{animation:none}}
+
+/* بطاقات الفصول في الرئيسية */
+.ch.here{box-shadow:0 0 0 3px var(--cc),0 8px 24px rgba(0,0,0,.08)}
+.chtop{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.here-tag{font-size:.78rem;font-weight:700;padding:2px 8px;border-radius:999px;background:color-mix(in srgb,var(--cc) 14%,#fff);color:var(--cc)}
+.here-tag.done{background:#fff4d6;color:#8a5a00}
+.chlink{text-decoration:none;color:var(--ink);display:flex;flex-direction:column}
+.chlink:hover b{color:var(--cc)}
+.chprog{display:flex;align-items:center;gap:8px}.chprog .meter{flex:1;margin:0}
+.chprog .meter i{background:var(--cc)}.chprog span{font-weight:700;color:var(--cc);font-size:.9rem}
+.chls{list-style:none;margin:8px 0 4px;padding:0;display:flex;flex-direction:column;gap:2px;font-size:.88rem}
+.chls a{display:block;padding:5px 8px;border-radius:8px;text-decoration:none;color:var(--ink)}
+.chls a:hover,.chls a:focus-visible{background:color-mix(in srgb,var(--cc) 10%,#fff)}
+.chls a.ok{color:#1f7a45}.chls a.mid{border-inline-start:3px solid var(--cc)}
+.chact{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto;padding-top:8px}
