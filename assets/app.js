@@ -54,9 +54,9 @@ function objectiveProgress(o) {
 const NAV = [
   ['home', 'index.html', 'الرئيسية', '🏠'], ['lessons', 'index.html#chapters', 'الدروس', '📚'],
   ['review', 'review.html', 'المراجعة', '🗂️'], ['activity', 'activity.html', 'النشاط التطبيقي', '🛒'],
-  ['central', 'central.html', 'الاختبارات المركزية', '📝'], ['about', 'about.html', 'عن الموقع', 'ℹ️'], ['sources', 'sources.html', 'المصادر', '📖']
+  ['central', 'central.html', 'الاختبارات المركزية', '📝'], ['nafes', 'nafes.html', 'نافس', '🏆'], ['about', 'about.html', 'عن الموقع', 'ℹ️'], ['sources', 'sources.html', 'المصادر', '📖']
 ];
-const FLOW = [['home', 'index.html', 'الرئيسية'], ['lessons', 'chapter.html?c=1', 'الدروس'], ['review', 'review.html', 'المراجعة'], ['activity', 'activity.html', 'النشاط التطبيقي'], ['central', 'central.html', 'الاختبارات المركزية'], ['sources', 'sources.html', 'المصادر']];
+const FLOW = [['home', 'index.html', 'الرئيسية'], ['lessons', 'chapter.html?c=1', 'الدروس'], ['review', 'review.html', 'المراجعة'], ['activity', 'activity.html', 'النشاط التطبيقي'], ['central', 'central.html', 'الاختبارات المركزية'], ['nafes', 'nafes.html', 'نافس'], ['sources', 'sources.html', 'المصادر']];
 function flowBar(active) {
   const i = FLOW.findIndex(f => f[0] === active); if (i < 0) return '';
   const pv = FLOW[i - 1], nx = FLOW[i + 1] || ['home', 'index.html', 'الصفحة الرئيسية'];
@@ -77,7 +77,7 @@ function layout(active) {  document.documentElement.lang = 'ar'; document.docume
   foot.className = 'site-footer';
   foot.innerHTML = `<div class="wrap"><div class="fcols">
     <div><b>تعلّم</b><ul class="fch">${CHAPTERS.map(c => `<li><a href="chapter.html?c=${c.n}">${ar(`الفصل ${c.n}`)}: ${c.t}</a></li>`).join('')}</ul></div>
-    <div><b>تدرّب</b><ul><li><a href="central.html">📝 الاختبارات المركزية</a></li><li><a href="chtest.html?c=1&m=1">📝 اختبارات الفصول</a></li><li><a href="review.html">🗂️ المراجعة</a></li><li><a href="activity.html">🛒 النشاط التطبيقي</a></li></ul></div>
+    <div><b>تدرّب</b><ul><li><a href="central.html">📝 الاختبارات المركزية</a></li><li><a href="chtest.html?c=1&m=1">📝 اختبارات الفصول</a></li><li><a href="nafes.html">🏆 نافس</a></li><li><a href="review.html">🗂️ المراجعة</a></li><li><a href="activity.html">🛒 النشاط التطبيقي</a></li></ul></div>
     <div><b>عن الموقع</b><ul><li><a href="about.html">ℹ️ عن الموقع</a></li><li><a href="about.html#team">👥 فريق العمل</a></li><li><a href="sources.html">📚 المصادر</a></li><li><a href="brief.html">📄 الملف الموجز</a></li></ul></div></div>
     <div class="fbot">© ${ar(2026)} ${SITE} · محتوى تعليمي مجاني. الأسئلة من إعداد الموقع ومحاكية لنمط الاختبارات وليست رسمية، والفيديوهات لأصحابها.</div></div>`;
   document.body.append(foot);
@@ -480,7 +480,8 @@ function pageHome() {
   <section class="wrap search"><form id="qform" role="search"><label for="q" class="sr">ابحث عن درس</label>
     <span aria-hidden="true">🔍</span><input id="q" type="search" placeholder="ابحث عن درس... مثل: القسمة، الكسور العشرية" autocomplete="off"><button class="btn primary">ابحث</button></form>
     <div id="qres" aria-live="polite"></div>
-    <div class="qtags">${['الكسور العشرية', 'القسمة', 'الضرب', 'المعادلات', 'الأعداد الكسرية', 'التقريب'].map(t => `<button type="button" class="qtag">${t}</button>`).join('')}</div></section>
+    <div class="qtags">${['الكسور العشرية', 'القسمة', 'الضرب', 'المعادلات', 'الأعداد الكسرية', 'التقريب'].map(t => `<button type="button" class="qtag">${t}</button>`).join('')}</div>
+    <p class="soon"><span aria-hidden="true">🗓️</span> <b>قريبًا:</b> دروس الفصل الدراسي الثاني</p></section>
 
   <section class="wrap"><h2 class="sec">🧭 طريقك في الموقع</h2><ol class="path">
     <li><a class="card" href="#chapters"><b>${ar(1)}</b><span>📚 الدروس</span><small>فصلًا بعد فصل</small></a></li>
