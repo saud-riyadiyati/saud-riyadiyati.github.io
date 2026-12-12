@@ -174,7 +174,7 @@ function runQuiz(el, list, o = {}) {
     const breakdown = o.breakdown ? `<h3>نتيجتك حسب الدروس</h3><table class="tbl"><tr><th>الدرس</th><th>الصحيح</th><th>التوصية</th></tr>${Object.entries(byL).map(([l, v]) => {
       const L0 = lessonById(l); const good = v.ok === v.n;
       return `<tr><td>${L0 ? L0.t : '-'}</td><td>${ar(`${v.ok} من ${v.n}`)}</td><td>${good ? '✔ متقن' : `<a href="lesson.html?id=${l}">راجع الدرس ←</a>`}</td></tr>`; }).join('')}</table>` : '';
-    const review = res.some(r => !r.ok) ? `<details class="rev"><summary>مراجعة الإجابات الخاطئة (${ar(res.filter(r => !r.ok).length)})</summary>${res.filter(r => !r.ok).map(r => `<div class="revq"><div>${ar(r.q.q)}</div><div class="no">إجابتك: ${r.k < 0 ? 'لم تُجب (انتهى الوقت)' : ar(r.q.choices[r.k])}</div><div class="ok">الصحيحة: ${ar(r.q.choices[r.q.a])}</div><div class="why">💡 ${ar(r.q.why)}</div></div>`).join('')}</details>` : '';
+    const review = `<details class="rev" ${instant ? '' : 'open'}><summary>📋 مراجعة جميع الإجابات (${ar(`${sc} صحيحة من ${list.length}`)})</summary>${res.map((r, n) => `<div class="revq ${r.ok ? 'rok' : 'rno'}"><div><b>${r.ok ? '✔' : '✘'} ${ar(`السؤال ${n + 1}:`)}</b> ${ar(r.q.q)}</div>${r.ok ? `<div class="ok">إجابتك صحيحة: ${ar(r.q.choices[r.q.a])}</div>` : `<div class="no">إجابتك: ${r.k < 0 ? 'لم تُجب (انتهى الوقت)' : ar(r.q.choices[r.k])}</div><div class="ok">الصحيحة: ${ar(r.q.choices[r.q.a])}</div>`}<div class="why">💡 ${ar(r.q.why)}</div></div>`).join('')}</details>`;
     el.innerHTML = `<div class="result ${pass ? 'pass' : 'fail'}">
       <div class="ring" style="--p:${pct}"><span>${ar(pct + '%')}</span></div>
       <h3>${pass ? '🎉 ممتاز! حققت معيار الإتقان (٨٠٪ فأكثر)' : '💪 لم تصل إلى معيار الإتقان بعد (٨٠٪)'}</h3>

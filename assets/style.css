@@ -406,3 +406,4 @@ label.opt input{accent-color:var(--pri)}
 .kscore{display:flex;align-items:center;gap:12px;font-weight:700;margin:8px 0}
 .ksol{margin-top:8px}.ksol summary{cursor:pointer;font-weight:700;color:var(--pri)}.ksol li{margin:4px 0}
 @media(max-width:640px){.kopts{grid-template-columns:1fr 1fr}}
+.revq.rok{border-right:4px solid var(--ok)}.revq.rno{border-right:4px solid var(--no)}
