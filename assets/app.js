@@ -56,7 +56,7 @@ const NAV = [
   ['review', 'review.html', 'المراجعة', '🗂️'], ['activity', 'activity.html', 'النشاط التطبيقي', '🛒'],
   ['central', 'central.html', 'الاختبارات المركزية', '📝'], ['about', 'about.html', 'عن الموقع', 'ℹ️'], ['sources', 'sources.html', 'المصادر', '📖']
 ];
-const FLOW = [['home', 'index.html', 'الرئيسية'], ['lessons', 'chapter.html?c=1', 'الدروس'], ['review', 'review.html', 'المراجعة'], ['activity', 'activity.html', 'النشاط التطبيقي'], ['central', 'central.html', 'الاختبارات المركزية'], ['about', 'about.html', 'عن الموقع'], ['sources', 'sources.html', 'المصادر']];
+const FLOW = [['home', 'index.html', 'الرئيسية'], ['lessons', 'chapter.html?c=1', 'الدروس'], ['review', 'review.html', 'المراجعة'], ['activity', 'activity.html', 'النشاط التطبيقي'], ['central', 'central.html', 'الاختبارات المركزية'], ['sources', 'sources.html', 'المصادر']];
 function flowBar(active) {
   const i = FLOW.findIndex(f => f[0] === active); if (i < 0) return '';
   const pv = FLOW[i - 1], nx = FLOW[i + 1] || ['home', 'index.html', 'الصفحة الرئيسية'];
@@ -69,19 +69,21 @@ function layout(active) {  document.documentElement.lang = 'ar'; document.docume
   header.innerHTML = `<a class="skip" href="#main">تخطَّ إلى المحتوى</a>
   <div class="wrap hbar">
     <a class="logo" href="index.html" aria-label="${SITE} - الرئيسية"><span class="logo-mark">٥</span><span><b>رياضياتي</b><small>للصف الخامس ابتدائي · افهم · تدرّب · تفوّق</small></span></a>
-    <nav class="topnav" aria-label="القائمة الرئيسية">${NAV.map(n => `<a href="${n[1]}" class="${n[0] === active ? 'on' : ''}">${n[2]}</a>`).join('')}</nav>
+    <nav class="topnav" aria-label="القائمة الرئيسية">${NAV.filter(n => n[0] !== 'about').map(n => `<a href="${n[1]}" class="${n[0] === active ? 'on' : ''}">${n[2]}</a>`).join('')}</nav>
     <button class="digits" id="digitsBtn" title="تبديل شكل الأرقام" aria-label="تبديل شكل الأرقام">${SET.east ? '١٢٣' : '123'}</button>
   </div>`;
   document.body.prepend(header);
   const foot = document.createElement('footer');
   foot.className = 'site-footer';
-  foot.innerHTML = `<div class="wrap"><div><b>${SITE}</b> — موقع تعليمي لرياضيات الصف الخامس الابتدائي، الفصل الدراسي الأول (طبعة ١٤٤٨هـ).</div>
-    <div class="flinks">${NAV.map(n => `<a href="${n[1]}">${n[2]}</a>`).join('')}<a href="brief.html">الملف الموجز</a></div>
-    <small>مشروع تعليمي. الأسئلة من إعداد الموقع ومحاكية لنمط الاختبارات المركزية وليست أسئلة رسمية.</small></div>`;
+  foot.innerHTML = `<div class="wrap"><div class="fcols">
+    <div><b>تعلّم</b><ul class="fch">${CHAPTERS.map(c => `<li><a href="chapter.html?c=${c.n}">${ar(`الفصل ${c.n}`)}: ${c.t}</a></li>`).join('')}</ul></div>
+    <div><b>تدرّب</b><ul><li><a href="central.html">📝 الاختبارات المركزية</a></li><li><a href="chtest.html?c=1&m=1">📝 اختبارات الفصول</a></li><li><a href="review.html">🗂️ المراجعة</a></li><li><a href="activity.html">🛒 النشاط التطبيقي</a></li></ul></div>
+    <div><b>عن الموقع</b><ul><li><a href="about.html">ℹ️ عن الموقع</a></li><li><a href="about.html#team">👥 فريق العمل</a></li><li><a href="sources.html">📚 المصادر</a></li><li><a href="brief.html">📄 الملف الموجز</a></li></ul></div></div>
+    <div class="fbot">© ${ar(2026)} ${SITE} · محتوى تعليمي مجاني. الأسئلة من إعداد الموقع ومحاكية لنمط الاختبارات وليست رسمية، والفيديوهات لأصحابها.</div></div>`;
   document.body.append(foot);
   const bn = document.createElement('nav');
   bn.className = 'bottomnav'; bn.setAttribute('aria-label', 'تنقل الجوال');
-  bn.innerHTML = [NAV[0], NAV[1], NAV[2], NAV[4], NAV[5]].map(n => `<a href="${n[1]}" class="${n[0] === active ? 'on' : ''}"><span>${n[3]}</span>${n[0] === 'central' ? 'الاختبارات' : n[0] === 'about' ? 'المزيد' : n[2]}</a>`).join('');
+  bn.innerHTML = [NAV[0], NAV[1], NAV[2], NAV[3], NAV[4]].map(n => `<a href="${n[1]}" class="${n[0] === active ? 'on' : ''}"><span>${n[3]}</span>${n[0] === 'central' ? 'الاختبارات' : n[0] === 'activity' ? 'النشاط' : n[2]}</a>`).join('');
   document.body.append(bn);
   $('#digitsBtn').onclick = () => { localStorage.setItem('m5:digits', SET.east ? 'west' : 'east'); location.reload(); };
   if (main) main.setAttribute('tabindex', '-1');
@@ -475,6 +477,11 @@ function pageHome() {
     ${days > 0 ? `<div class="countdown card"><b>${ar(days)}</b><span>يومًا على الاختبارات النهائية</span></div>` : ''}
   </div></section>
 
+  <section class="wrap search"><form id="qform" role="search"><label for="q" class="sr">ابحث عن درس</label>
+    <span aria-hidden="true">🔍</span><input id="q" type="search" placeholder="ابحث عن درس... مثل: القسمة، الكسور العشرية" autocomplete="off"><button class="btn primary">ابحث</button></form>
+    <div id="qres" aria-live="polite"></div>
+    <div class="qtags">${['الكسور العشرية', 'القسمة', 'الضرب', 'المعادلات', 'الأعداد الكسرية', 'التقريب'].map(t => `<button type="button" class="qtag">${t}</button>`).join('')}</div></section>
+
   <section class="wrap"><h2 class="sec">🧭 طريقك في الموقع</h2><ol class="path">
     <li><a class="card" href="#chapters"><b>${ar(1)}</b><span>📚 الدروس</span><small>فصلًا بعد فصل</small></a></li>
     <li><a class="card" href="review.html"><b>${ar(2)}</b><span>🗂️ المراجعة</span><small>بطاقات سريعة</small></a></li>
@@ -484,15 +491,42 @@ function pageHome() {
     const here = started && firstUndone.ch === c.n, nextL = ls.find(x => isTeach(x.id) && (PROG.get(x.id) || 0) < 80) || ls[0];
     const bests = [1, 2, 3, 4, 5].map(k => localStorage.getItem(`m5-cht-${c.n}-${k}`)).filter(v => v !== null).map(Number);
     const begun = ls.some(x => PROG.get(x.id) !== undefined);
+    const mins = ls.reduce((s, x) => s + lessonMin(x), 0);
+    const st = pct === 100 ? ['done', '🏅 مكتمل'] : begun ? ['mid', 'قيد التعلّم'] : ['new', 'لم يبدأ'];
     return `
-    <div class="ch card${here ? ' here' : ''}" style="--cc:${c.c}"><div class="chtop"><span class="chn">${ar(`الفصل ${c.n}`)}</span>${here ? '<span class="here-tag">📍 أنت هنا</span>' : ''}${pct === 100 ? '<span class="here-tag done">🏅 أتقنت الفصل</span>' : ''}</div>
+    <div class="ch card${here ? ' here' : ''}" style="--cc:${c.c}"><div class="chtop"><span class="chn">${ar(`الفصل ${c.n}`)}</span>${here ? '<span class="here-tag">📍 أنت هنا</span>' : ''}<span class="stag ${st[0]}">${st[1]}</span></div>
     <a class="chlink" href="chapter.html?c=${c.n}">${art(c.n, 'chart')}<b>${c.icon} ${c.t}</b></a>
-    <div class="chprog"><div class="meter"><i style="width:${pct}%"></i></div><span>${ar(pct + '%')}</span></div>
-    <small>${ar(`أتقنت ${pr.done} من ${pr.total} دروس`)}</small>
-    <ol class="chls" aria-label="دروس الفصل ${c.n}">${ls.map(x => { const p = PROG.get(x.id); return `<li><a href="lesson.html?id=${x.id}" class="${p >= 80 ? 'ok' : p !== undefined ? 'mid' : ''}">${p >= 80 ? '✔ ' : ''}${x.t}</a></li>`; }).join('')}</ol>
-    <div class="chact"><a class="btn primary sm" href="lesson.html?id=${nextL.id}">${pct === 100 ? 'راجع الفصل ←' : begun ? `أكمل: ${nextL.t} ←` : 'ابدأ الفصل ←'}</a>
-    ${c.n <= 3 ? `<a class="btn sm" href="chtest.html?c=${c.n}&m=1">📝 اختبار الفصل${bests.length ? ` · ${ar(`أفضل نتيجة ${Math.max(...bests)}/20`)}` : ''}</a>` : ''}</div></div>`; }).join('')}</div></section>`;
+    <div class="chmeta">⏱ ${ar(`نحو ${mins} دقيقة`)} · 📚 ${ar(`${ls.length} دروس`)}</div>
+    <ol class="chls" aria-label="دروس الفصل ${c.n}">${ls.map((x, k) => { const p = PROG.get(x.id); return `<li><a href="lesson.html?id=${x.id}" class="${p >= 80 ? 'ok' : p !== undefined ? 'mid' : ''}"><span class="lnum">${p >= 80 ? '✔' : ar(k + 1)}</span><span class="lt">${x.t}</span><span class="lmin">${ar(lessonMin(x) + ' د')}</span></a></li>`; }).join('')}</ol>
+    <div class="chprog"><span class="lbl">نسبة الإنجاز</span><span class="pv">${ar(pct + '%')}</span></div><div class="meter"><i style="width:${pct}%"></i></div>
+    <small>${ar(`الدروس المتقنة: ${pr.done} من ${pr.total}`)}</small>
+    <div class="chact"><a class="btn primary wide" href="lesson.html?id=${nextL.id}">${pct === 100 ? 'راجع الفصل ←' : begun ? `أكمل: ${nextL.t} ←` : 'ابدأ الفصل ←'}</a>
+    ${c.n <= 3 ? `<a class="btn wide" href="chtest.html?c=${c.n}&m=1">📝 اختبار الفصل${bests.length ? ` · ${ar(`أفضل نتيجة ${Math.max(...bests)}/20`)}` : ''}</a>` : ''}
+    ${begun ? `<button class="reset" data-c="${c.n}">↺ ابدأ الفصل من جديد</button>` : ''}</div></div>`; }).join('')}</div></section>
+
+  <section class="wrap why"><h2 class="sec">💡 لماذا رياضياتي؟</h2><div class="whys">
+    <div class="card" style="--cc:#2563eb"><span>📘</span><b>مطابق للكتاب</b><p>دروس الفصل الدراسي الأول بترتيب كتاب الرياضيات للصف الخامس.</p></div>
+    <div class="card" style="--cc:#db2777"><span>🎬</span><b>شرح بالفيديو</b><p>لكل درس فيديو من «عين دروس» وفيديو من «أكاديمية سعيد الشلوي».</p></div>
+    <div class="card" style="--cc:#059669"><span>✅</span><b>تدريب وتصحيح فوري</b><p>أسئلة بعد كل درس مع شرح الإجابة، واختبارات بنماذج الفصول.</p></div>
+    <div class="card" style="--cc:#d97706"><span>🆓</span><b>مجاني ودون تسجيل</b><p>كل الدروس مفتوحة، ويُحفظ تقدّمك على جهازك.</p></div></div></section>`;
+  $$('.reset').forEach(b => b.onclick = () => {
+    const n = +b.dataset.c;
+    if (!confirm(`سيُمسح تقدّمك في الفصل ${n} فقط، ونتائج اختباراته. هل أنت متأكد؟`)) return;
+    const a = PROG.all(); chapterLessons(n).forEach(x => delete a[x.id]); localStorage.setItem('m5:p', JSON.stringify(a));
+    [1, 2, 3, 4, 5].forEach(k => localStorage.removeItem(`m5-cht-${n}-${k}`)); location.reload();
+  });
+  const box = $('#q'), out = $('#qres');
+  const norm = s => s.replace(/[ًٌٍَُِّْـ]/g, '').replace(/[أإآ]/g, 'ا').replace(/ة/g, 'ه').replace(/ى/g, 'ي');
+  const find = v => { v = norm(v.trim()); if (!v) { out.innerHTML = ''; return; }
+    const byT = LESSONS.filter(x => norm(x.t).includes(v));
+    const hits = (byT.length ? byT : LESSONS.filter(x => norm(CHAPTERS[x.ch - 1].t).includes(v))).slice(0, 8);
+    out.innerHTML = hits.length ? hits.map(x => `<a href="lesson.html?id=${x.id}">${TYPES[x.type].i} ${x.t} <small>${ar(`الفصل ${x.ch}`)}</small></a>`).join('') : '<p class="note">لا توجد دروس بهذا الاسم. جرّب كلمة أخرى.</p>'; };
+  box.oninput = () => find(box.value);
+  $('#qform').onsubmit = e => { e.preventDefault(); const a = $('#qres a'); if (a) location.href = a.href; };
+  $$('.qtag').forEach(t => t.onclick = () => { box.value = t.textContent; find(box.value); box.focus(); });
 }
+/* الوقت المتوقع للدرس بالدقائق حسب نوعه */
+function lessonMin(x) { return { prep: 5, lesson: 15, plan: 10, invest: 10, game: 5 }[x.type] || 10; }
 function pageChapter() {
   layout('lessons');
   const n = +qp('c') || 1, c = CHAPTERS[n - 1], pr = chapterProgress(n);
