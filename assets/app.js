@@ -502,7 +502,7 @@ function pageHome() {
     <div class="chprog"><span class="lbl">نسبة الإنجاز</span><span class="pv">${ar(pct + '%')}</span></div><div class="meter"><i style="width:${pct}%"></i></div>
     <small>${ar(`الدروس المتقنة: ${pr.done} من ${pr.total}`)}</small>
     <div class="chact"><a class="btn primary wide" href="lesson.html?id=${nextL.id}">${pct === 100 ? 'راجع الفصل ←' : begun ? `أكمل: ${nextL.t} ←` : 'ابدأ الفصل ←'}</a>
-    ${c.n <= 3 ? `<a class="btn wide" href="chtest.html?c=${c.n}&m=1">📝 اختبار الفصل${bests.length ? ` · ${ar(`أفضل نتيجة ${Math.max(...bests)}/20`)}` : ''}</a>` : ''}
+    ${c.n <= 4 ? `<a class="btn wide" href="chtest.html?c=${c.n}&m=1">📝 اختبار الفصل${bests.length ? ` · ${ar(`أفضل نتيجة ${Math.max(...bests)}/20`)}` : ''}</a>` : ''}
     ${begun ? `<button class="reset" data-c="${c.n}">↺ ابدأ الفصل من جديد</button>` : ''}</div></div>`; }).join('')}</div></section>
 
   <section class="wrap why"><h2 class="sec">💡 لماذا رياضياتي؟</h2><div class="whys">
